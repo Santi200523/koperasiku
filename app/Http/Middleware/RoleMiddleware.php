@@ -8,6 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
+<<<<<<< HEAD
     public function handle(Request $request, Closure $next, ...$roles): Response
     {
         if (!auth()->check()) {
@@ -33,6 +34,15 @@ class RoleMiddleware
             abort(403, 'Anda tidak memiliki hak akses ke halaman ini.');
         }
 
+=======
+    /**
+     * Handle an incoming request.
+     *
+     * @param  Closure(Request): (Response)  $next
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+>>>>>>> origin/main
         return $next($request);
     }
 }

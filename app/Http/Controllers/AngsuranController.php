@@ -4,27 +4,36 @@ namespace App\Http\Controllers;
 
 use App\Models\Angsuran;
 use App\Models\Pinjaman;
+<<<<<<< HEAD
 use App\Models\PembayaranAngsuran;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+=======
+use Illuminate\Http\Request;
+>>>>>>> origin/main
 
 class AngsuranController extends Controller
 {
     public function index()
     {
+<<<<<<< HEAD
         $angsurans = Angsuran::with([
             'pinjaman.anggota',
             'pembayarans'
         ])->latest()->get();
 
+=======
+        $angsurans = Angsuran::with('pinjaman.anggota')->latest()->get();
+>>>>>>> origin/main
         return view('angsuran.index', compact('angsurans'));
     }
 
     public function create()
     {
+<<<<<<< HEAD
         $pinjamans = Pinjaman::where('status', 'disetujui')
             ->with('anggota')
             ->get();
@@ -202,3 +211,25 @@ class AngsuranController extends Controller
          ->download('kartu-angsuran-' . $pinjaman->id . '.pdf');
     }
 }
+=======
+        $pinjamans = Pinjaman::whereIn('status', ['disetujui'])->with('anggota')->get();
+        return view('angsuran.create', compact('pinjamans'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'pinjaman_id'    => 'required|exists:pinjamans,id',
+            'angsuran_ke'    => 'required|integer|min:1',
+            'jatuh_tempo'    => 'required|date',
+            'jumlah_tagihan' => 'required|numeric|min:1000',
+            'jumlah_bayar'   => 'required|numeric|min:1000',
+        ]);
+
+        $validated['status'] = 'lunas';
+        Angsuran::create($validated);
+
+        return redirect()->route('angsuran.index')->with('success', 'Pembayaran angsuran berhasil dicatat!');
+    }
+}
+>>>>>>> origin/main

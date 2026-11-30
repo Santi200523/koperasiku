@@ -5,13 +5,17 @@ namespace App\Http\Controllers;
 use App\Models\Anggota;
 use App\Models\Simpanan;
 use Illuminate\Http\Request;
+<<<<<<< HEAD
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+=======
+>>>>>>> origin/main
 
 class SimpananController extends Controller
 {
     public function index(Request $request)
     {
+<<<<<<< HEAD
         $query = Simpanan::with(['anggota', 'diverifikator']);
 
         if ($request->filled('q')) {
@@ -28,6 +32,20 @@ class SimpananController extends Controller
 
         if ($request->filled('jenis_simpanan')) {
             $query->where('jenis_simpanan', $request->jenis_simpanan);
+=======
+        $query = Simpanan::with('anggota');
+
+        if ($request->filled('q')) {
+            $q = $request->q;
+            $query->whereHas('anggota', function ($sub) use ($q) {
+                $sub->where('nama', 'like', "%{$q}%")
+                    ->orWhere('no_anggota', 'like', "%{$q}%");
+            });
+        }
+
+        if ($request->filled('jenis')) {
+            $query->where('jenis', $request->jenis);
+>>>>>>> origin/main
         }
 
         if ($request->filled('status')) {
@@ -36,6 +54,7 @@ class SimpananController extends Controller
 
         $simpanan = $query->latest()->paginate(10)->withQueryString();
 
+<<<<<<< HEAD
         $totalPokok = Simpanan::where('jenis_simpanan', 'Pokok')
             ->where('status', 'Disetujui')->sum('nominal');
 
@@ -53,13 +72,25 @@ class SimpananController extends Controller
             'totalWajib',
             'totalSukarela',
             'totalSemua'
+=======
+        $totalPokok = Simpanan::where('jenis', 'Pokok')->where('status', 'Disetujui')->sum('nominal');
+        $totalWajib = Simpanan::where('jenis', 'Wajib')->where('status', 'Disetujui')->sum('nominal');
+        $totalSukarela = Simpanan::where('jenis', 'Sukarela')->where('status', 'Disetujui')->sum('nominal');
+        $totalSemua = $totalPokok + $totalWajib + $totalSukarela;
+
+        return view('simpanan.index', compact(
+            'simpanan', 'totalPokok', 'totalWajib', 'totalSukarela', 'totalSemua'
+>>>>>>> origin/main
         ));
     }
 
     public function create()
     {
         $anggota = Anggota::orderBy('nama')->get();
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
         return view('simpanan.form', compact('anggota'));
     }
 
@@ -67,6 +98,7 @@ class SimpananController extends Controller
     {
         $data = $request->validate([
             'anggota_id' => 'required|exists:anggotas,id',
+<<<<<<< HEAD
             'jenis_simpanan' => 'required|in:Pokok,Wajib,Sukarela',
             'nominal' => 'required|integer|min:1',
             'tanggal' => 'required|date',
@@ -80,10 +112,22 @@ class SimpananController extends Controller
 
         return redirect()->route('simpanan.index')
             ->with('success', 'Transaksi simpanan berhasil ditambahkan.');
+=======
+            'jenis' => 'required|in:Pokok,Wajib,Sukarela',
+            'nominal' => 'required|integer|min:1',
+            'tanggal' => 'required|date',
+        ]);
+
+        $data['status'] = 'Menunggu';
+        Simpanan::create($data);
+
+        return redirect()->route('simpanan.index')->with('success', 'Transaksi simpanan berhasil ditambahkan.');
+>>>>>>> origin/main
     }
 
     public function edit(Simpanan $simpanan)
     {
+<<<<<<< HEAD
         if ($simpanan->status !== 'Menunggu') {
             return redirect()->route('simpanan.index')
                 ->with('error', 'Hanya transaksi yang menunggu yang dapat diedit.');
@@ -91,11 +135,15 @@ class SimpananController extends Controller
 
         $anggota = Anggota::orderBy('nama')->get();
 
+=======
+        $anggota = Anggota::orderBy('nama')->get();
+>>>>>>> origin/main
         return view('simpanan.form', compact('simpanan', 'anggota'));
     }
 
     public function update(Request $request, Simpanan $simpanan)
     {
+<<<<<<< HEAD
         if ($simpanan->status !== 'Menunggu') {
             return redirect()->route('simpanan.index')
                 ->with('error', 'Transaksi ini tidak dapat diedit.');
@@ -107,10 +155,19 @@ class SimpananController extends Controller
             'nominal' => 'required|integer|min:1',
             'tanggal' => 'required|date',
             'keterangan' => 'nullable|string|max:1000',
+=======
+        $data = $request->validate([
+            'anggota_id' => 'required|exists:anggotas,id',
+            'jenis' => 'required|in:Pokok,Wajib,Sukarela',
+            'nominal' => 'required|integer|min:1',
+            'tanggal' => 'required|date',
+            'status' => 'required|in:Menunggu,Disetujui,Ditolak',
+>>>>>>> origin/main
         ]);
 
         $simpanan->update($data);
 
+<<<<<<< HEAD
         return redirect()->route('simpanan.index')
             ->with('success', 'Transaksi simpanan berhasil diperbarui.');
     }
@@ -168,3 +225,15 @@ class SimpananController extends Controller
             ->with('success', 'Transaksi berhasil dibatalkan. Riwayat tetap tersimpan.');
     }
 }
+=======
+        return redirect()->route('simpanan.index')->with('success', 'Transaksi simpanan berhasil diperbarui.');
+    }
+
+    public function destroy(Simpanan $simpanan)
+    {
+        $simpanan->delete();
+
+        return redirect()->route('simpanan.index')->with('success', 'Transaksi simpanan berhasil dihapus.');
+    }
+}
+>>>>>>> origin/main

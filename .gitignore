@@ -29,6 +29,7 @@ Thumbs.db
 *.bak
 backup-koperasiku/
 backup-perbaikan-*/
+<<<<<<< HEAD
 
 # Database lokal
 /database/*.sqlite
@@ -39,3 +40,5 @@ backup-perbaikan-*/
 /koperasiku-main/
 /get())
 /toArray())
+=======
+>>>>>>> origin/main
