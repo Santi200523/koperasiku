@@ -42,3 +42,11 @@ backup-perbaikan-*/
 /toArray())
 =======
 >>>>>>> origin/main
+
+# File dan folder backup pemulihan lokal
+Angsuran-lama.txt
+Pinjaman-lama.txt
+Simpanan-lama.txt
+backup-error-php/
+backup-sebelum-pemulihan/
+pemulihan-sementara/
