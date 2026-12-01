@@ -3,15 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pinjaman;
-<<<<<<< HEAD
 use App\Models\Angsuran;
 use App\Models\Anggota;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-=======
-use App\Models\Anggota;
-use Illuminate\Http\Request;
->>>>>>> origin/main
 
 class PinjamanController extends Controller
 {
@@ -31,21 +26,14 @@ class PinjamanController extends Controller
     {
         $validated = $request->validate([
             'anggota_id' => 'required|exists:anggotas,id',
-<<<<<<< HEAD
             'jumlah' => 'required|numeric|min:100000',
             'bunga' => 'required|numeric|min:0',
             'tenor' => 'required|integer|min:1',
-=======
-            'jumlah'     => 'required|numeric|min:100000',
-            'bunga'      => 'required|numeric|min:0',
-            'tenor'      => 'required|integer|min:1',
->>>>>>> origin/main
         ]);
 
         $validated['status'] = 'pengajuan';
         Pinjaman::create($validated);
 
-<<<<<<< HEAD
         return redirect()->route('pinjaman.index')
             ->with('success', 'Pengajuan pinjaman berhasil dibuat!');
     }
@@ -132,8 +120,5 @@ class PinjamanController extends Controller
 
         return redirect()->route('pinjaman.index')
             ->with('success', 'Data pinjaman berhasil dihapus!');
-=======
-        return redirect()->route('pinjaman.index')->with('success', 'Pengajuan pinjaman berhasil dibuat!');
->>>>>>> origin/main
     }
 }

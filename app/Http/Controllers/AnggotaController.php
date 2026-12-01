@@ -11,8 +11,10 @@ class AnggotaController extends Controller
     {
         $anggota = Anggota::query()
             ->when($request->q, function ($query, $q) {
-                $query->where('nama', 'like', "%{$q}%")
-                    ->orWhere('nomor_anggota', 'like', "%{$q}%");
+                $query->where(function ($sub) use ($q) {
+                    $sub->where('nama', 'like', "%{$q}%")
+                        ->orWhere('nomor_anggota', 'like', "%{$q}%");
+                });
             })
             ->latest()
             ->paginate(10)
@@ -32,22 +34,15 @@ class AnggotaController extends Controller
             'nomor_anggota' => 'required|string|max:50|unique:anggotas,nomor_anggota',
             'nama' => 'required|string|max:255',
             'nik' => 'nullable|string|max:30',
-<<<<<<< HEAD
             'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
-=======
-            'jenis_kelamin' => 'nullable|in:Laki-laki,Perempuan',
->>>>>>> origin/main
             'alamat' => 'nullable|string',
             'no_telepon' => 'nullable|string|max:30',
             'tanggal_daftar' => 'nullable|date',
             'status' => 'required|in:Aktif,Nonaktif',
         ]);
 
-<<<<<<< HEAD
         $data['tanggal_daftar'] = $data['tanggal_daftar'] ?? now()->toDateString();
 
-=======
->>>>>>> origin/main
         Anggota::create($data);
 
         return redirect()->route('anggota.index')
@@ -65,11 +60,7 @@ class AnggotaController extends Controller
             'nomor_anggota' => 'required|string|max:50|unique:anggotas,nomor_anggota,' . $anggota->id,
             'nama' => 'required|string|max:255',
             'nik' => 'nullable|string|max:30',
-<<<<<<< HEAD
             'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
-=======
-            'jenis_kelamin' => 'nullable|in:Laki-laki,Perempuan',
->>>>>>> origin/main
             'alamat' => 'nullable|string',
             'no_telepon' => 'nullable|string|max:30',
             'tanggal_daftar' => 'nullable|date',
